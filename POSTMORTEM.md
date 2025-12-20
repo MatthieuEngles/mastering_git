@@ -27,6 +27,8 @@ Workshop de 1h30-2h pour 4 personnes (Matthieu + 3 collègues) pour maîtriser G
 | Manque d'équivalents VS Code | Ajout tableaux Terminal vs VS Code |
 | Erreur locale WSL `LC_ALL` | `sudo locale-gen en_US.UTF-8` + export dans ~/.bashrc |
 | Ruff modifie fichiers au commit | Normal : re-add + re-commit |
+| Message commit rejeté | Utiliser format Conventional Commits : `type: description` |
+| "Unstaged files detected" | pre-commit a modifié des fichiers → re-add + re-commit |
 
 **Décisions techniques:**
 - **pre-commit** plutôt que Husky → stack 100% Python, pas de Node.js
@@ -74,6 +76,9 @@ mastering_git/
 - WSL nécessite configuration locale UTF-8 explicite
 - Tout le monde modifiant le même fichier = conflits garantis (bon pour apprendre)
 - VS Code a des équivalents pour presque toutes les commandes Git
+- **Conventional Commits obligatoires** : le hook rejette les messages non conformes
+  - Format : `type(scope): description`
+  - Types : `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`
 
 ---
 
@@ -83,6 +88,9 @@ mastering_git/
 - Ne pas oublier `git add .` après que pre-commit modifie des fichiers
 - Configurer `LC_ALL` et `LANG` dans WSL avant d'utiliser Git
 - Toujours créer une branche AVANT de coder (pas sur main)
+- **Message de commit rejeté** → vérifier le format Conventional Commits
+  - Mauvais : `ajout git_pro et bash`
+  - Bon : `docs: add pro guide and bash configuration`
 
 ---
 
