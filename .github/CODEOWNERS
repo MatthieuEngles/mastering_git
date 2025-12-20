@@ -1,0 +1,20 @@
+# CODEOWNERS - Auto-assign reviewers
+# https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+# Owners par défaut pour tout le repo
+* @matthieu
+
+# Source code
+/src/ @matthieu
+
+# Tests
+/tests/ @matthieu
+
+# CI/CD et configuration
+/.github/ @matthieu
+.pre-commit-config.yaml @matthieu
+pyproject.toml @matthieu
+requirements.txt @matthieu
+
+# Documentation
+*.md @matthieu
